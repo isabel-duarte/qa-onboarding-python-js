@@ -24,14 +24,32 @@ titles_by_priority(tickets)
 
 
 def count_by_status(tickets):
-    # TODO: replace the line below. Start with an empty dict.
-    return None
+    status_count = {}
+    for ticket in tickets:
+        status = ticket["status"]
+        
+        if status in status_count:
+            status_count[status] = status_count[status] + 1
+        else:
+            status_count[status] = 1
+
+    return status_count
 
 
 def titles_by_priority(tickets):
-    # TODO: replace the line below. The value for each key is a list you append to
-    # (pattern 4 in the lesson).
-    return None
+
+    titles_dict = {}
+    for ticket in tickets:
+        priority = ticket["priority"]
+        title = ticket["title"]
+
+        if priority in titles_dict:
+            titles_dict[priority].append(title)
+        else:
+            titles_list = []
+            titles_list.append(title)
+            titles_dict[priority] = titles_list
+    return titles_dict
 
 
 # Try your functions.
