@@ -36,12 +36,14 @@ def assign(ticket, user_id):
         ticket["status"] = "in_progress"
 
     ticket["assignee_id"] = user_id
-    return f"{ticket["status"]} {ticket["assignee_id"]}"
+    return ticket
 
 def unassigned_titles(tickets):
+     new_list = []
      for ticket in tickets:
         if ticket["assignee_id"] == None:
-            return ticket["title"]
+             new_list.append(ticket["title"])
+     return new_list
 
 
 # Try your functions.

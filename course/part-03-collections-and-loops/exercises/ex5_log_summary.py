@@ -53,22 +53,6 @@ def count_levels(lines):
     return count
 
 
-# def count_error_types(lines):
-#     error_name = {}
-#     for line in lines:
-#         if line != "":
-#             parts = line.split(" | ")
-#             level = parts[1]
-#             name = parts[2]
-
-#             if level == "Error":
-#                 if name in error_name:
-#                     error_name[name] = error_name[name] + 1
-#                 else:
-#                     error_name[name] = 1
-
-#     return error_name
-
 
 
 # These two lines read the log file into a list of lines. They are written for you;
