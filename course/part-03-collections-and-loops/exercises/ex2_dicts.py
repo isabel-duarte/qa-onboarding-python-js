@@ -27,18 +27,23 @@ unassigned_titles(tickets)
 
 
 def ticket_summary(ticket):
-    # TODO: replace the line below
-    return None
+    
+    return f"#{ticket['id']} [{ticket['status']}] {ticket['title']} ({ticket['priority']})"
 
 
 def assign(ticket, user_id):
-    # TODO: change the ticket, then return it
-    return None
+    if ticket["status"] == "open":
+        ticket["status"] = "in_progress"
 
+    ticket["assignee_id"] = user_id
+    return ticket
 
 def unassigned_titles(tickets):
-    # TODO: replace the line below
-    return None
+     new_list = []
+     for ticket in tickets:
+        if ticket["assignee_id"] == None:
+             new_list.append(ticket["title"])
+     return new_list
 
 
 # Try your functions.

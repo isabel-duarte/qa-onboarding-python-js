@@ -39,13 +39,20 @@ from pathlib import Path
 
 
 def count_levels(lines):
-    # TODO: replace the line below
-    return None
+    count = {}
+    for line in lines:
+        if line != "":
+            parts = line.split(" | ")
+            level = parts[1]
+
+            if level in count:
+                count[level] = count[level] + 1
+            else:
+                count[level] = 1
+
+    return count
 
 
-def count_error_types(lines):
-    # TODO: replace the line below
-    return None
 
 
 # These two lines read the log file into a list of lines. They are written for you;
@@ -56,5 +63,26 @@ lines = log_path.read_text().splitlines()
 print(f"Read {len(lines)} lines")
 print(count_levels(lines))
 
+
+def count_error_types(lines):
+    error_name = {}
+    for line in lines:
+        if line != "":
+            parts = line.split(" | ")
+            level = parts[1]
+            name = parts[2]
+
+            if level == "ERROR":
+                if name in error_name:
+                    error_name[name] = error_name[name] + 1
+                else:
+                    error_name[name] = 1
+
+    return error_name
+
+
 # TODO: call count_error_types(lines) and print each error type with its count,
 # in alphabetical order, in the form  DiskError: 3
+errors = count_error_types(lines)
+for name in sorted(errors):
+    print(f"{name}: {errors[name]}")

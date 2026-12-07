@@ -17,18 +17,24 @@ average_time(times_ms)
 
 
 def failed_codes(status_codes):
-    # TODO: replace the line below. Start with an empty list and append to it in a loop.
-    return None
+    failed = []
+    for codes in status_codes:
+        if codes >= 400:
+            failed.append(codes)
+    return failed
 
 
 def count_failures(status_codes):
-    # TODO: replace the line below
-    return None
+    failed = failed_codes(status_codes)
+    return len(failed)
 
 
 def average_time(times_ms):
-    # TODO: replace the line below. Add the times up in a loop, then divide.
-    return None
+    total = 0
+    for time in times_ms:
+        total= total+time
+    average = total/len(times_ms)
+    return round(average, 1)
 
 
 # Try your functions.
