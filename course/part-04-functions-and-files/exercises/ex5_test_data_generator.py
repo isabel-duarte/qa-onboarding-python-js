@@ -37,11 +37,43 @@ file calls main(), and importing it does not.
 import csv
 import json
 from pathlib import Path
+from part4_tools import make_title, pick_priority
 
 OUTPUT_FOLDER = Path(__file__).parent / "output"
 
-# TODO: import from part4_tools (imports belong at the top, with the others)
+def generate_tickets(count):
+    tickets =[]
+    for n in range (1, count + 1):
+        if n%2 == 0:
+            project_id = 2
+        else:
+            project_id = 1
+        ticket = {"project_id": project_id, "title":make_title(n), "priority":pick_priority(n)}
+        tickets.append(ticket)
 
-# TODO: write generate_tickets, write_json, write_csv and main
+    return tickets
 
-# TODO: call main() only when this file is run directly
+def write_json(tickets, path):
+    path = Path(path)
+    path.write_text(json.dumps(tickets, indent=2))
+
+
+def write_csv(tickets, path):
+    with open(path, "w", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=["project_id", "title", "priority"])
+        writer.writeheader()
+        writer.writerows(tickets)
+
+def main(folder=OUTPUT_FOLDER):
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+
+    tickets = generate_tickets(20)
+
+    write_json(tickets, folder / "tickets.json")
+    write_csv(tickets, folder / "tickets.csv")
+
+    print(f"Wrote {len(tickets)} tickets to tickets.json and tickets.csv")
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "title": "First",
+    "status": "open",
+    "assignee_id": null
+  },
+  {
+    "id": 2,
+    "title": "Second",
+    "status": "closed",
+    "assignee_id": 3
+  },
+  {
+    "id": 3,
+    "title": "Third",
+    "status": "open",
+    "assignee_id": 2
+  }
+]
