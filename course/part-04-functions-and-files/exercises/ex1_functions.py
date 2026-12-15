@@ -26,7 +26,6 @@ def build_ticket(title, priority="medium", project_id=1):
     return {"title": title, "priority": priority, "project_id": project_id}
 
 
-# TODO: write run_summary here
 def run_summary(passed, failed, skipped=0):
     total = passed + failed + skipped
     return f"{total} tests: {passed} passed, {failed} failed, {skipped} skipped"
