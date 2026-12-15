@@ -32,8 +32,7 @@ def make_titles(count):
 
 
 def is_known_priority(priority):
-    if priority in PRIORITIES:
-        return priority in PRIORITIES
+    return priority in PRIORITIES
 
 
 def priority_counts(count):
