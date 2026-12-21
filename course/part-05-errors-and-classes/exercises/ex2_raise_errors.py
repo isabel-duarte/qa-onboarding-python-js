@@ -24,7 +24,18 @@ require_fields(data, fields)
 
 PRIORITIES = ["low", "medium", "high", "critical"]
 
-# TODO: write check_priority and require_fields
+
+def check_priority(priority):
+    if priority not in PRIORITIES:
+        raise ValueError(f"unknown priority: {priority}")
+    return priority
+
+
+def require_fields(data, fields):
+    for field in fields:
+        if field not in data:
+            raise ValueError(f"missing field: {field}")
+    return None
 
 
 # When your functions exist, remove the "# " from the start of the lines below and run
@@ -32,6 +43,6 @@ PRIORITIES = ["low", "medium", "high", "critical"]
 # Keep the `if` line: it makes these lines run only when you run the file, not when the
 # checks import it.
 # if __name__ == "__main__":
-#     print(check_priority("high"))
-#     require_fields({"id": 1, "title": "Login fails"}, ["id", "title"])
-#     require_fields({"id": 1}, ["id", "title", "status"])
+# print(check_priority("high"))
+# require_fields({"id": 1, "title": "Login fails"}, ["id", "title"])
+# require_fields({"id": 1}, ["id", "title", "status"])

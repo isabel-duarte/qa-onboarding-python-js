@@ -27,7 +27,9 @@ def pass_rate(results):
     for result in results:
         if result == "passed":
             passed = passed + 1
-        ran = ran + 1
+        if result != "skipped":
+            ran = ran + 1
+
     if ran == 0:
         return 0.0
     return round(passed / ran * 100, 1)
@@ -46,6 +48,7 @@ def slowest_test(durations):
     for name in durations:
         if durations[name] > slowest_time:
             slowest_name = name
+            slowest_time = durations[name]
     return slowest_name
 
 
@@ -59,7 +62,7 @@ def failed_tests(outcomes):
     """
     failed = []
     for name in outcomes:
-        if outcomes[name] == "Failed":
+        if outcomes[name] == "failed":
             failed.append(name)
     return sorted(failed)
 
@@ -70,5 +73,7 @@ if __name__ == "__main__":
         slowest_test({"test_login": 1.2, "test_search": 4.8, "test_logout": 2.0})
     )  # expected: test_search
     print(
-        failed_tests({"test_search": "failed", "test_login": "failed", "test_logout": "passed"})
+        failed_tests(
+            {"test_search": "failed", "test_login": "failed", "test_logout": "passed"}
+        )
     )  # expected: ['test_login', 'test_search']

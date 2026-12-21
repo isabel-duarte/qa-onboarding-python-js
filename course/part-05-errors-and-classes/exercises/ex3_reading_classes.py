@@ -43,21 +43,22 @@ first = Ticket(7, "Login fails")
 second = Ticket(8, "Search is slow", "resolved")
 
 real_1 = first.label()
-ANSWER_1 = None  # TODO: what does first.label() return?
+ANSWER_1 = "#7 Login fails"
 
 real_2 = second.is_open()
-ANSWER_2 = None  # TODO: what does second.is_open() return?
+ANSWER_2 = False
 
 first.add_comment("Reproduced on Safari")
 real_3 = first.add_comment("Assigned to Tiago")
-ANSWER_3 = None  # TODO: what did the second add_comment call return?
+ANSWER_3 = 2
 
 real_4 = len(second.comments)
-ANSWER_4 = None  # TODO: how many comments does `second` have now?
+ANSWER_4 = 0
 
 first.close()
 real_5 = first.is_open()
-ANSWER_5 = None  # TODO: what does first.is_open() return after first.close()?
+ANSWER_5 = False
+
 
 # These lines run only when you run the file, not when the checks import it.
 if __name__ == "__main__":
@@ -70,4 +71,11 @@ if __name__ == "__main__":
 
 # ---------------------------------------------------------------- Part B
 
-# TODO: write the Comment class here
+
+class Comment:
+    def __init__(self, author, body):
+        self.author = author
+        self.body = body
+
+    def preview(self):
+        return self.body[:20]
