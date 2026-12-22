@@ -12,9 +12,29 @@ Run this file to try your calculator:
 class Calculator:
     def process(self, text):
         """Carry out one line of input and return the answer as text."""
-        # TODO: replace the line below. Add more methods to this class as you need
-        # them: process should be short, and hand the work to the others.
-        return None
+
+        parts = text.split()
+        left = float(parts[0])
+        operator = parts[1]
+        right = float(parts[2])
+        result = self.calculate(left, operator, right)
+        return self.format_number(result)
+
+    def calculate(self, left, operator, right):
+        if operator == "+":
+            return left + right
+        elif operator == "-":
+            return left - right
+        elif operator == "/":
+            return left / right
+        elif operator == "*":
+            return left * right
+
+    def format_number(self, number):
+        rounded = round(number, 10)
+        if rounded == int(rounded):
+            return str(int(rounded))
+        return str(rounded)
 
 
 if __name__ == "__main__":
