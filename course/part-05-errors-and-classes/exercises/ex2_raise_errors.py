@@ -35,7 +35,6 @@ def require_fields(data, fields):
     for field in fields:
         if field not in data:
             raise ValueError(f"missing field: {field}")
-    return None
 
 
 # When your functions exist, remove the "# " from the start of the lines below and run

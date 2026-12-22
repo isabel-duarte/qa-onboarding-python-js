@@ -100,9 +100,6 @@ class CheckerError(Exception):
     """Raised when a response file cannot be read as JSON."""
 
 
-# TODO: write load_response, check_ticket, check_file, check_folder, format_report and main
-
-
 def load_response(path):
     try:
         return json.loads(path.read_text())
@@ -196,8 +193,6 @@ def main(folder=RESPONSES_FOLDER):
             with_problems = with_problems + 1
     print(f"Checked {total} files, {with_problems} with problems")
 
-
-# TODO: call main() only when this file is run directly
 
 if __name__ == "__main__":
     main()
