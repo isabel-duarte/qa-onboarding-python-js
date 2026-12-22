@@ -24,12 +24,31 @@ read_text_or(path, default)
 import json
 from pathlib import Path
 
-# TODO: write parse_status, parse_json and read_text_or
+
+def parse_status(text):
+    try:
+        return int(text)
+    except ValueError:
+        return None
+
+
+def parse_json(text):
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        return None
+
+
+def read_text_or(path, default):
+    try:
+        return path.read_text()
+    except FileNotFoundError:
+        return default
 
 
 # When your functions exist, remove the "# " from the start of the lines below and run
 # this file. They run only when you run the file, not when the checks import it.
 # if __name__ == "__main__":
-#     print(parse_status("200"), parse_status("unknown"))
-#     print(parse_json('{"status": "ok"}'), parse_json("<html>Error</html>"))
-#     print(read_text_or(Path("missing.txt"), "no notes"))
+# print(parse_status("200"), parse_status("unknown"))
+# print(parse_json('{"status": "ok"}'), parse_json("<html>Error</html>"))
+# print(read_text_or(Path("missing.txt"), "no notes"))

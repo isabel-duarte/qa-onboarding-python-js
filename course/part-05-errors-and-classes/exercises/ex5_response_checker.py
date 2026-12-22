@@ -100,6 +100,99 @@ class CheckerError(Exception):
     """Raised when a response file cannot be read as JSON."""
 
 
-# TODO: write load_response, check_ticket, check_file, check_folder, format_report and main
+def load_response(path):
+    try:
+        return json.loads(path.read_text())
+    except FileNotFoundError:
+        raise CheckerError(f"file not found: {path.name}")
+    except json.JSONDecodeError:
+        raise CheckerError(f"not valid JSON: {path.name}")
 
-# TODO: call main() only when this file is run directly
+
+def check_ticket(ticket):
+    problems = []
+    for field in FIELD_TYPES:
+        if field in ticket:
+            if not isinstance(ticket[field], FIELD_TYPES[field]):
+                problems.append(
+                    f"wrong type for {field}: expected {FIELD_TYPES[field].__name__}, got {type(ticket[field]).__name__}"
+                )
+        else:
+            problems.append(f"missing field: {field}")
+
+    if "assignee_id" in ticket:
+        if ticket["assignee_id"] is not None and not isinstance(
+            ticket["assignee_id"], int
+        ):
+            problems.append(
+                f"wrong type for assignee_id: expected int or null, got {type(ticket['assignee_id']).__name__}"
+            )
+    else:
+        problems.append("missing field: assignee_id")
+
+    if (
+        "status" in ticket
+        and isinstance(ticket["status"], str)
+        and ticket["status"] not in STATUSES
+    ):
+        problems.append(f"unknown status: {ticket['status']}")
+
+    if (
+        "priority" in ticket
+        and isinstance(ticket["priority"], str)
+        and ticket["priority"] not in PRIORITIES
+    ):
+        problems.append(f"unknown priority: {ticket['priority']}")
+
+    if "title" in ticket and isinstance(ticket["title"], str):
+        title = ticket["title"].strip()
+        count = len(title)
+        if not (3 <= count <= 120):
+            problems.append("title must be 3 to 120 characters")
+
+    return problems
+
+
+def check_file(path):
+    try:
+        ticket = load_response(path)
+        return check_ticket(ticket)
+    except CheckerError as error:
+        return [str(error)]
+
+
+def check_folder(folder):
+    results = {}
+    for path in sorted(folder.glob("*.json")):
+        results[path.name] = check_file(path)
+    return results
+
+
+def format_report(results):
+    lines = []
+    for name in results:
+        problems = results[name]
+        if len(problems) == 0:
+            lines.append(f"{name}: OK")
+        else:
+            lines.append(f"{name}: FAILED")
+            for problem in problems:
+                lines.append(f"  - {problem}")
+
+    return lines
+
+
+def main(folder=RESPONSES_FOLDER):
+    results = check_folder(folder)
+    for line in format_report(results):
+        print(line)
+    total = len(results)
+    with_problems = 0
+    for name in results:
+        if len(results[name]) > 0:
+            with_problems = with_problems + 1
+    print(f"Checked {total} files, {with_problems} with problems")
+
+
+if __name__ == "__main__":
+    main()
