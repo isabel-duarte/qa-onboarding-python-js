@@ -18,7 +18,7 @@ class Calculator:
         operator = parts[1]
         right = float(parts[2])
         result = self.calculate(left, operator, right)
-        return self.format_number(result)
+        return self.format_value(result)
 
     def calculate(self, left, operator, right):
         if operator == "+":
@@ -26,12 +26,17 @@ class Calculator:
         elif operator == "-":
             return left - right
         elif operator == "/":
-            return left / right
+            try:
+                return left / right
+            except ZeroDivisionError:
+                return "não podes fazer a operação"
         elif operator == "*":
             return left * right
 
-    def format_number(self, number):
-        rounded = round(number, 10)
+    def format_value(self, value):
+        if isinstance(value, str):
+            return value
+        rounded = round(value, 10)
         if rounded == int(rounded):
             return str(int(rounded))
         return str(rounded)
@@ -40,3 +45,4 @@ class Calculator:
 if __name__ == "__main__":
     calculator = Calculator()
     print(calculator.process("2 + 3"))
+    print(calculator.process("1 / 0"))

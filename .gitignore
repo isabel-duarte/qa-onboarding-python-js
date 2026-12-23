@@ -22,3 +22,4 @@ coverage/
 # scratch files the lessons suggest for trying examples; they are not handed in
 course/*/exercises/scratch.py
 course/*/exercises/try.test.js
+exercicios_revisao/
