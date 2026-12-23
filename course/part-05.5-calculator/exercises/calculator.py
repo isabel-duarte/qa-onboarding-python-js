@@ -14,10 +14,11 @@ class Calculator:
         """Carry out one line of input and return the answer as text."""
 
         parts = text.split()
-        left = float(parts[0])
+        left = self.read_number(parts[0])
         operator = parts[1]
-        right = float(parts[2])
+        right = self.read_number(parts[2])
         result = self.calculate(left, operator, right)
+        self.result = result
         return self.format_value(result)
 
     def calculate(self, left, operator, right):
@@ -33,6 +34,9 @@ class Calculator:
         elif operator == "*":
             return left * right
 
+    def __init__(self):
+        self.result = 0
+
     def format_value(self, value):
         if isinstance(value, str):
             return value
@@ -40,6 +44,11 @@ class Calculator:
         if rounded == int(rounded):
             return str(int(rounded))
         return str(rounded)
+
+    def read_number(self, part):
+        if part == "ans":
+            return self.result
+        return float(part)
 
 
 if __name__ == "__main__":
