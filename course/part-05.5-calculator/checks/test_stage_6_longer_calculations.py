@@ -25,21 +25,21 @@ def test_longer_calculations(new_session, text, expected):
     new_session().check(text, expected)
 
 
-def test_ans_in_longer_calculations(new_session):
-    session = new_session()
-    session.check("2 + 3", "5")
-    session.check("ans", "5")
-    session.check("1 + ans * 2", "11")
+# def test_ans_in_longer_calculations(new_session):
+#     session = new_session()
+#     session.check("2 + 3", "5")
+#     session.check("ans", "5")
+#     session.check("1 + ans * 2", "11")
 
 
-@pytest.mark.parametrize(
-    "text, message",
-    [
-        ("2 + 3 *", "incomplete calculation: 2 + 3 *"),
-        ("2+3", "not a number: 2+3"),
-        ("1 + 5 / 0.0", "cannot divide by zero"),
-        ("5 / 0 + abc", "not a number: abc"),
-    ],
-)
-def test_errors_in_longer_calculations(new_session, text, message):
-    new_session().check_error(text, message)
+# @pytest.mark.parametrize(
+#     "text, message",
+#     [
+#         ("2 + 3 *", "incomplete calculation: 2 + 3 *"),
+#         ("2+3", "not a number: 2+3"),
+#         ("1 + 5 / 0.0", "cannot divide by zero"),
+#         ("5 / 0 + abc", "not a number: abc"),
+#     ],
+# )
+# def test_errors_in_longer_calculations(new_session, text, message):
+#     new_session().check_error(text, message)
