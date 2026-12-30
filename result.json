@@ -1,0 +1,14 @@
+[
+  {
+    "operation": "1 / 0",
+    "result": "n\u00e3o podes fazer a opera\u00e7\u00e3o"
+  },
+  {
+    "operation": "2 + 3",
+    "result": 5.0
+  },
+  {
+    "operation": "6 * 3",
+    "result": 18.0
+  }
+]
