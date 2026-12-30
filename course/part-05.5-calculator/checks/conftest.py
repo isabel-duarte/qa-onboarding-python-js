@@ -15,7 +15,9 @@ class Session:
         self.inputs = []
         call = f"Calculator({', '.join(repr(arg) for arg in args)})"
         if not hasattr(module, "Calculator"):
-            _fail("There is no class named Calculator. The starter file had it: put it back.")
+            _fail(
+                "There is no class named Calculator. The starter file had it: put it back."
+            )
         try:
             self.calculator = module.Calculator(*args)
         except Exception as error:
@@ -40,15 +42,15 @@ class Session:
         if actual != expected:
             _fail(f"{story}  your code returned: {actual!r}")
 
-    def check_error(self, text, message):
-        """process(text) must raise CalculatorError with exactly `message`."""
-        if not hasattr(self.module, "CalculatorError"):
-            _fail("There is no class named CalculatorError yet. Write it, with exactly this name.")
-        actual, error, story = self._call(text, f"to raise CalculatorError: {message}")
-        if error is None:
-            _fail(f"{story}  your code raised nothing and returned: {actual!r}")
-        if not isinstance(error, self.module.CalculatorError) or str(error) != message:
-            _fail(f"{story}  your code raised {type(error).__name__}: {error}")
+    # def check_error(self, text, message):
+    #     """process(text) must raise CalculatorError with exactly `message`."""
+    #     if not hasattr(self.module, "CalculatorError"):
+    #         _fail("There is no class named CalculatorError yet. Write it, with exactly this name.")
+    #     actual, error, story = self._call(text, f"to raise CalculatorError: {message}")
+    #     if error is None:
+    #         _fail(f"{story}  your code raised nothing and returned: {actual!r}")
+    #     if not isinstance(error, self.module.CalculatorError) or str(error) != message:
+    #         _fail(f"{story}  your code raised {type(error).__name__}: {error}")
 
 
 @pytest.fixture

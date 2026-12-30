@@ -14,12 +14,28 @@ class Calculator:
         """Carry out one line of input and return the answer as text."""
 
         parts = text.split()
-        left = self.read_number(parts[0])
-        operator = parts[1]
-        right = self.read_number(parts[2])
-        result = self.calculate(left, operator, right)
+        terms = self.multiply_and_divide(parts)
+        result = self.add_and_subtract(terms)
         self.result = result
         return self.format_value(result)
+
+    def multiply_and_divide(self, parts):
+        terms = [self.read_number(parts[0])]
+        for position in range(1, len(parts), 2):
+            operator = parts[position]
+            number = self.read_number(parts[position + 1])
+            if operator == "*" or operator == "/":
+                terms[-1] = self.calculate(terms[-1], operator, number)
+            else:
+                terms.append(operator)
+                terms.append(number)
+        return terms
+
+    def add_and_subtract(self, terms):
+        result = terms[0]
+        for position in range(1, len(terms), 2):
+            result = self.calculate(result, terms[position], terms[position + 1])
+        return result
 
     def calculate(self, left, operator, right):
         if operator == "+":
