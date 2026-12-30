@@ -8,6 +8,9 @@ Run this file to try your calculator:
     uv run python course/part-05.5-calculator/exercises/calculator.py
 """
 
+import json
+from pathlib import Path
+
 
 class Calculator:
     def process(self, text):
@@ -17,6 +20,7 @@ class Calculator:
         terms = self.multiply_and_divide(parts)
         result = self.add_and_subtract(terms)
         self.result = result
+        self.result_list.append({"operation": text, "result": self.result})
         return self.format_value(result)
 
     def multiply_and_divide(self, parts):
@@ -52,6 +56,7 @@ class Calculator:
 
     def __init__(self):
         self.result = 0
+        self.result_list = []
 
     def format_value(self, value):
         if isinstance(value, str):
@@ -66,8 +71,15 @@ class Calculator:
             return self.result
         return float(part)
 
+    def save(self):
+        path = Path("result.json")
+        path.write_text(json.dumps(self.result_list, indent=2))
+
 
 if __name__ == "__main__":
     calculator = Calculator()
-    print(calculator.process("2 + 3"))
+
     print(calculator.process("1 / 0"))
+    print(calculator.process("2 + 3"))
+    print(calculator.process("6 * 3"))
+    print(calculator.save())
